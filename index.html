@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Instant Fart</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: url("image.png") no-repeat center center fixed;
+    background-size: cover;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .hint {
+    position: fixed;
+    top: 20px;
+    width: 100%;
+    text-align: center;
+    font-family: Arial, sans-serif;
+    font-size: 20px;
+    color: white;
+    text-shadow: 0 0 10px black;
+    opacity: 0.8;
+  }
+</style>
+</head>
+<body>
+
+<div class="hint">CLICK ANYWHERE 💨</div>
+
+<script>
+  const fartURL = "https://www.myinstants.com/media/sounds/fart-with-reverb.mp3";
+
+  document.addEventListener("click", () => {
+    const fart = new Audio(fartURL);
+    fart.volume = 1.0;
+    fart.play().catch(err => {
+      console.log("Sound blocked:", err);
+    });
+  });
+</script>
+
+</body>
+</html>
